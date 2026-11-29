@@ -8,6 +8,12 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
+    public function home()
+    {
+        $produks = Product::latest()->get();
+        return view('home', compact('produks'));
+    }
+
     public function index()
     {
         $produks = Product::all();
@@ -45,7 +51,7 @@ class ProductController extends Controller
             'deskripsi' => $request->deskripsi,
         ]);
 
-        return redirect('/')->with('success', 'Produk baru berhasil ditambahkan!');
+        return redirect('/produk')->with('success', 'Produk baru berhasil ditambahkan!');
     }
 
     public function edit($id)
@@ -69,9 +75,7 @@ class ProductController extends Controller
 
         $pathFoto = $produk->file_foto;
 
-        // Jika pengguna mengunggah foto baru
         if ($request->hasFile('file_foto')) {
-            // Hapus foto lama jika ada
             if ($produk->file_foto && Storage::disk('public')->exists($produk->file_foto)) {
                 Storage::disk('public')->delete($produk->file_foto);
             }
@@ -87,7 +91,7 @@ class ProductController extends Controller
             'deskripsi' => $request->deskripsi,
         ]);
 
-        return redirect('/')->with('success', 'Data produk berhasil diubah!');
+        return redirect('/produk')->with('success', 'Data produk berhasil diubah!');
     }
 
     public function destroy($id)
@@ -101,6 +105,6 @@ class ProductController extends Controller
 
         $produk->delete();
 
-        return redirect('/')->with('success', 'Produk berhasil dihapus!');
+        return redirect('/produk')->with('success', 'Produk berhasil dihapus!');
     }
 }
